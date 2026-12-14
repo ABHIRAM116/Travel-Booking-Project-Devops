@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: wanderlust-pvc
+  namespace: default
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: standard # Optional: omits to use the cluster's default StorageClass
+  resources:
+    requests:
+      storage: 1Gi

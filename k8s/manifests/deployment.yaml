@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: wanderlust-deployments
+  labels:
+    app: wanderlust
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: wanderlust
+  template:
+    metadata:
+      labels:
+        app: wanderlust
+    spec:
+      containers:
+        - name: wanderlust
+          image: abhiram1188/wanderlust:v1
+          ports:
+            - containerPort: 5000
+          volumeMounts:
+            - name: wanderlust-storage
+              mountPath: /app/data/
+      volumes:
+        - name: wanderlust-storage
+          persistentVolumeClaim:
+            claimName: wanderlust-pvc
