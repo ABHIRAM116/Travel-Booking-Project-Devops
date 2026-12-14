@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wanderlust Travel: Flights &amp; Hotels</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">✈ Wanderlust</div>
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="flights" role="tab" aria-selected="true">Flights</button>
+      <button class="tab" data-tab="hotels" role="tab" aria-selected="false">Hotels</button>
+      <button class="tab" data-tab="bookings" role="tab" aria-selected="false">My Bookings</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Flights -->
+    <section id="tab-flights" class="panel active">
+      <form id="flight-search" class="search-form">
+        <label>From
+          <input name="origin" list="airports" placeholder="e.g. DEL" maxlength="3" autocomplete="off" />
+        </label>
+        <label>To
+          <input name="destination" list="airports" placeholder="e.g. BOM" maxlength="3" autocomplete="off" />
+        </label>
+        <label>Date
+          <input type="date" name="date" />
+        </label>
+        <label>Max price (₹)
+          <input type="number" name="max_price" min="0" step="500" placeholder="Any" />
+        </label>
+        <label>Sort by
+          <select name="sort">
+            <option value="departure">Departure time</option>
+            <option value="price">Lowest price</option>
+          </select>
+        </label>
+        <div class="actions">
+          <button type="reset" class="btn ghost">Clear</button>
+          <button type="submit" class="btn primary">Search flights</button>
+        </div>
+      </form>
+      <div id="flight-results" class="results"></div>
+    </section>
+
+    <!-- Hotels -->
+    <section id="tab-hotels" class="panel">
+      <form id="hotel-search" class="search-form">
+        <label>City
+          <input name="city" list="cities" placeholder="e.g. Goa" autocomplete="off" />
+        </label>
+        <label>Minimum stars
+          <select name="min_stars">
+            <option value="">Any</option>
+            <option value="2">2+</option>
+            <option value="3">3+</option>
+            <option value="4">4+</option>
+            <option value="5">5</option>
+          </select>
+        </label>
+        <label>Max price / night (₹)
+          <input type="number" name="max_price" min="0" step="500" placeholder="Any" />
+        </label>
+        <label>Sort by
+          <select name="sort">
+            <option value="price">Lowest price</option>
+            <option value="stars">Highest rated</option>
+            <option value="name">Name</option>
+          </select>
+        </label>
+        <div class="actions">
+          <button type="reset" class="btn ghost">Clear</button>
+          <button type="submit" class="btn primary">Search hotels</button>
+        </div>
+      </form>
+      <div id="hotel-results" class="results"></div>
+    </section>
+
+    <!-- My bookings -->
+    <section id="tab-bookings" class="panel">
+      <form id="lookup-form" class="search-form lookup">
+        <label>Email you booked with
+          <input type="email" id="lookup-email" name="email" required placeholder="you@example.com" />
+        </label>
+        <div class="actions">
+          <button type="submit" class="btn primary">Show my bookings</button>
+        </div>
+      </form>
+      <div id="booking-results" class="results"></div>
+    </section>
+  </main>
+
+  <datalist id="airports"></datalist>
+  <datalist id="cities"></datalist>
+
+  <!-- Booking dialog -->
+  <dialog id="booking-dialog">
+    <form id="booking-form" class="booking-form">
+      <div>
+        <h2 id="booking-title">Book</h2>
+        <p id="booking-subtitle" class="muted"></p>
+      </div>
+
+      <label>Full name
+        <input name="customer_name" required minlength="2" maxlength="80" autocomplete="name" />
+      </label>
+      <label>Email
+        <input type="email" name="customer_email" required autocomplete="email" />
+      </label>
+      <label>
+        <span id="qty-label">Passengers</span>
+        <input type="number" name="quantity" min="1" max="9" value="1" required />
+      </label>
+
+      <div class="hotel-only" hidden>
+        <label>Check-in
+          <input type="date" name="start_date" />
+        </label>
+        <label>Check-out
+          <input type="date" name="end_date" />
+        </label>
+      </div>
+
+      <div class="summary">
+        <span id="summary-text"></span>
+        <strong id="summary-total">—</strong>
+      </div>
+      <p id="booking-error" class="error" hidden></p>
+
+      <div class="actions">
+        <button type="button" class="btn ghost" id="booking-cancel">Back</button>
+        <button type="submit" class="btn primary" id="booking-submit">Confirm booking</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
