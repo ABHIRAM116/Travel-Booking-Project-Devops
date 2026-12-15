@@ -1,3 +1,4 @@
+
 name: Wanderlust CI Pipeline
 
 on:
@@ -5,26 +6,75 @@ on:
     branches:
       - main
 
+permissions:
+  contents: write
+
 jobs:
   docker-build:
     runs-on: ubuntu-latest
 
+    env:
+      IMAGE_NAME: abhiram1188/wanderlust
+      IMAGE_TAG: ${{ github.sha }}
+
     steps:
+      # 1. Checkout source code
       - name: Checkout Source Code
         uses: actions/checkout@v4
 
+      # 2. Set up Python
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      # 3. Install dependencies
+      - name: Install Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      # 4. Run unit tests
+      - name: Run Unit Tests
+        run: |
+          python -m unittest discover -s backend/tests -v
+
+      # 5. Configure Docker Buildx
       - name: Setup Docker Buildx
         uses: docker/setup-buildx-action@v3
 
+      # 6. Login to Docker Hub
       - name: Login to Docker Hub
         uses: docker/login-action@v3
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
+      # 7. Build and push image
       - name: Build and Push Docker Image
         uses: docker/build-push-action@v6
         with:
           context: .
           push: true
-          tags: abhiram1188/wanderlust:v2
+          tags: ${{ env.IMAGE_NAME }}:${{ env.IMAGE_TAG }}
+
+      # 8. Update Kubernetes Deployment manifest
+      - name: Update Kubernetes Image Tag
+        run: |
+          sed -i "s|image: abhiram1188/wanderlust:.*|image: abhiram1188/wanderlust:${IMAGE_TAG}|" k8s/manifests/deployment.yaml
+
+      # 9. Commit and push manifest update
+      - name: Commit and Push GitOps Update
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add k8s/manifests/deployment.yaml
+
+          if git diff --cached --quiet; then
+            echo "No manifest changes to commit."
+          else
+            git commit -m "chore: update Wanderlust image to ${IMAGE_TAG} [skip ci]"
+            git push origin HEAD:main
+          fi
+
