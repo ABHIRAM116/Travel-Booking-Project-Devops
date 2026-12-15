@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: wanderlust
-          image: abhiram1188/wanderlust:bbebb109babe88b33a6a855fe7b6496f9910d1fc
+          image: abhiram1188/wanderlust:021c88a0716b1eb74c09184a5e8969a8d56ec411
           ports:
             - containerPort: 5000
           volumeMounts:
