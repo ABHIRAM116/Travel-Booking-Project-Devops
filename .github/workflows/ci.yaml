@@ -58,23 +58,22 @@ jobs:
           push: true
           tags: ${{ env.IMAGE_NAME }}:${{ env.IMAGE_TAG }}
 
-      # 8. Update Kubernetes Deployment manifest
-      - name: Update Kubernetes Image Tag
+      # 8. Update Helm image tag
+      - name: Update Helm Image Tag
         run: |
-          sed -i "s|image: abhiram1188/wanderlust:.*|image: abhiram1188/wanderlust:${IMAGE_TAG}|" k8s/manifests/deployment.yaml
+          sed -i "s|^  tag:.*|  tag: \"${IMAGE_TAG}\"|" helm/wanderlust/values.yaml
 
-      # 9. Commit and push manifest update
+      # 9. Commit and push Helm changes
       - name: Commit and Push GitOps Update
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git add k8s/manifests/deployment.yaml
+          git add helm/wanderlust/values.yaml
 
           if git diff --cached --quiet; then
-            echo "No manifest changes to commit."
+            echo "No Helm changes to commit."
           else
-            git commit -m "chore: update Wanderlust image to ${IMAGE_TAG} [skip ci]"
+            git commit -m "chore: update Wanderlust Helm image [skip ci]"
             git push origin HEAD:main
           fi
-
