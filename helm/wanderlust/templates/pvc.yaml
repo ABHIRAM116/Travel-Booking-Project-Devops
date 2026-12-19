@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: wanderlust-pvc
+  annotations:
+    argocd.argoproj.io/sync-options: Prune=false
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: standard
+  volumeName: pvc-a770d306-71e3-41e0-b2ae-2048568332d3
+  resources:
+    requests:
+      storage: 1Gi
