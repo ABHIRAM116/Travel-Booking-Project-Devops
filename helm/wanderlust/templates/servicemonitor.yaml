@@ -1,0 +1,21 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+
+metadata:
+  name: wanderlust
+  labels:
+    release: monitoring
+
+spec:
+  selector:
+    matchLabels:
+      {{- include "wanderlust.selectorLabels" . | nindent 6 }}
+
+  namespaceSelector:
+    matchNames:
+      - default
+
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 30s
