@@ -9,7 +9,7 @@ replicaCount: 1
 image:
   repository: abhiram1188/wanderlust
   pullPolicy: IfNotPresent
-  tag: "020df751f58e6b07cf80c8e0e0711393250135e1"
+  tag: "878b65fd9b0aaf0c7fedbe5fae66c4febfad717a"
 
 # This is for the secrets for pulling an image from a private repository more information can be found here: https://kubernetes.io/docs/tasks/configure-pod-container/pull-image-private-registry/
 imagePullSecrets: []
